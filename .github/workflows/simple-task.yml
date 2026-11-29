@@ -1,6 +1,10 @@
-name: Simple Task Creator with Deadline
+name: Monthly Task Creator with Deadline
 
-on: workflow_dispatch
+on:
+  schedule:
+    # Запуск 25-го числа каждого месяца в 06:00 UTC (09:00 МСК)
+    - cron: '0 6 25 * *'
+  workflow_dispatch: # Кнопка для ручного запуска
 
 jobs:
   create_issue:
@@ -9,28 +13,29 @@ jobs:
       issues: write
       repository-projects: write 
     steps:
-      - name: Create issue and set specific deadline
+      - name: Create issue and set deadline for next month
         run: |
-          # 1. Создаём задачу и сохраняем её URL
+          # 1. Создаём задачу
           ISSUE_URL=$(gh issue create \
-            --title "Задача с конкретным дедлайном" \
-            --body "Эта задача создана скриптом с жестко заданной датой." \
+            --title "Ежемесячная задача (создана 25-го)" \
+            --body "Задача создана автоматически. Дедлайн — 1-е число следующего месяца." \
             --label "auto-task")
           
           echo "Создана задача: $ISSUE_URL"
 
-          # 2. Добавляем задачу в проект по номеру 46 (а не по названию)
+          # 2. Добавляем задачу в проект 46 (All projects)
           gh project item-add 46 --owner "site100ru" --url "$ISSUE_URL"
           
-          # 3. Задаем дату
-          DEADLINE="2026-11-29"
+          # 3. Вычисляем дедлайн (1-е число следующего месяца)
+          DEADLINE=$(date -d "+1 month" +%Y-%m-01)
+          echo "Устанавливаем дедлайн: $DEADLINE"
           
-          # 4. Ставим дату в поле Deadline, используя URL задачи
+          # 4. Ставим дату в поле Deadline
           gh project item-edit 46 \
             --owner "site100ru" \
             --url "$ISSUE_URL" \
             --field "Deadline" \
-            --date "2026-11-29"
+            --date "$DEADLINE"
         env:
           GH_TOKEN: ${{ secrets.MY_PAT }}
           GH_REPO: ${{ github.repository }}
