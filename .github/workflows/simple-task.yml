@@ -34,5 +34,5 @@ jobs:
             --field "Deadline" \
             --date "$DEADLINE"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.MY_PAT }}
           GH_REPO: ${{ github.repository }}
