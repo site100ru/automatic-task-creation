@@ -1,1 +1,18 @@
+name: Simple Task Creator
 
+on: workflow_dispatch
+
+jobs:
+  create_issue:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create simple issue
+        run: |
+          gh issue create \
+            --title "Тестовая задача" \
+            --body "Это тело задачи, созданное автоматически."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
