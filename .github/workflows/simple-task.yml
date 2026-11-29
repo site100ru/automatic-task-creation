@@ -25,14 +25,12 @@ jobs:
           # 3. Задаем дату
           DEADLINE="2026-11-29"
           
-          # 4. Получаем ID карточки в проекте и ставим дату
-          ITEM_ID=$(gh project item-list 46 --owner "site100ru" --format json --jq '.items[0].id')
-          
+          # 4. Ставим дату в поле Deadline, используя URL задачи
           gh project item-edit 46 \
-            --id "$ITEM_ID" \
             --owner "site100ru" \
+            --url "$ISSUE_URL" \
             --field "Deadline" \
-            --date "$DEADLINE"
+            --date "2026-11-29"
         env:
           GH_TOKEN: ${{ secrets.MY_PAT }}
           GH_REPO: ${{ github.repository }}
