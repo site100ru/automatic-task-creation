@@ -1,1 +1,4 @@
-
+name: "Ежемесячная SEO-проверка"
+description: "Шаблон для регулярной задачи по SEO"
+title: "[SEO] Проверка сайта за {месяц}"
+labels: ["seo", "recurring"]
