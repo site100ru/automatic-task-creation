@@ -1,0 +1,20 @@
+name: Simple Task Creator
+
+on:
+  # Эта строка позволяет запустить задачу вручную (кнопкой), чтобы не ждать месяца
+  workflow_dispatch: 
+
+jobs:
+  create_issue:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # Даем разрешение на создание задач
+    steps:
+      - name: Create simple issue
+        run: |
+          gh issue create \
+            --title "Тестовая задача" \
+            --body "Это тело задачи, созданное автоматически."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
