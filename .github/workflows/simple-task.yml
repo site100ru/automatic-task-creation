@@ -11,8 +11,9 @@ jobs:
       - name: Create simple issue
         run: |
           gh issue create \
-            --title "Тестовая задача" \
-            --body "Это тело задачи, созданное автоматически."
+            --title "Автоматическая задача" \
+            --body "Эта задача создана скриптом." \
+            --label "auto-task"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
