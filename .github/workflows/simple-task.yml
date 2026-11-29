@@ -1,4 +1,4 @@
-name: Simple Task Creator
+name: Simple Task Creator with Deadline
 
 on: workflow_dispatch
 
@@ -7,13 +7,31 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       issues: write
+      repository-projects: write 
     steps:
-      - name: Create simple issue
+      - name: Create issue and set specific deadline
         run: |
-          gh issue create \
-            --title "Автоматическая задача" \
-            --body "Эта задача создана скриптом." \
-            --label "auto-task"
+          # 1. Создаём задачу и сохраняем ссылку на неё
+          ISSUE_URL=$(gh issue create \
+            --title "Задача с конкретным дедлайном" \
+            --body "Эта задача создана скриптом с жестко заданной датой." \
+            --label "auto-task" \
+            --json url --jq '.url')
+          
+          echo "Создана задача: $ISSUE_URL"
+          
+          # 2. Задаем конкретную дату
+          DEADLINE="2026-11-29"
+          echo "Устанавливаем дедлайн: $DEADLINE"
+          
+          # 3. Добавляем задачу в Проект и ставим дату
+          # ВАЖНО: Замените цифру 1 на номер вашего проекта!
+          # Замените "site100ru" на ваш точный логин
+          gh project item-edit 46 \
+            --owner "site100ru" \
+            --url "$ISSUE_URL" \
+            --field "Deadline" \
+            --date "$DEADLINE"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
