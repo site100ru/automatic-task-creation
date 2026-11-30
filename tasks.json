@@ -1,5 +1,96 @@
 [
   {
+    "repo": "site100ru/vliga62",
+    "parent_title": "vliga62.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Сделать бэкап.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": []
+  },
+  {
+    "repo": "site100ru/mozaika-garantshkaf",
+    "parent_title": "garantshkaf.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Сделать бэкап.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": [
+      {
+        "title": "Актуализировать информацию в Яндекс.Бизнес",
+        "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Продлить акции в Яндекс.Бизнес",
+        "body": "- [ ] Продлить акции в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Продлить акции на сайте",
+        "body": "- [ ] Продлить акции на сайте",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      }
+    ]
+  },
+  {
+    "repo": "site100ru/rcpk62",
+    "parent_title": "rcpk62.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Сделать бэкап.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": []
+  },
+  {
+    "repo": "site100ru/domofon62-wordpress-theme",
+    "parent_title": "domofon62.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Сделать бэкап.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": [
+      {
+        "title": "Актуализировать информацию в Яндекс.Бизнес",
+        "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Продлить акции в Яндекс.Бизнес",
+        "body": "- [ ] Добавить товары/портфолио на сайт",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      }
+    ]
+  },
+  {
+    "repo": "site100ru/dekorsever",
+    "parent_title": "dekorsever.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Сделать бэкап.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": [
+      {
+        "title": "Актуализировать информацию в Яндекс.Бизнес",
+        "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Добавить товары/портфолио на сайт",
+        "body": "- [ ] Добавить товары/портфолио на сайт",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Продлить акции в Яндекс.Бизнес",
+        "body": "- [ ] Добавить товары/портфолио на сайт",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      }
+    ]
+  },
+  {
     "repo": "site100ru/mozaika-1001i1kuhnya",
     "parent_title": "1001i1kuhnya.ru",
     "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Добавить товары/портфолио на сайт.\n- [ ] Сделать бэкап.",
@@ -26,6 +117,18 @@
         "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
         "assignee": "SlavaWebDeveloper",
         "role": "Developer"
+      },
+      {
+        "title": "Продлить акции в Яндекс.Бизнес",
+        "body": "- [ ] Добавить товары/портфолио на сайт",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Продлить акции на сайте",
+        "body": "- [ ] Продлить акции на сайте",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
       }
     ]
   },
@@ -33,6 +136,43 @@
     "repo": "site100ru/magazin-ladya",
     "parent_title": "магазин-ладья.рф",
     "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Добавить товары/портфолио на сайт.\n- [ ] Сделать бэкап.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": [
+      {
+        "title": "Актуализировать информацию в Яндекс.Бизнес",
+        "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Продлить акции в Яндекс.Бизнес",
+        "body": "- [ ] Добавить товары/портфолио на сайт",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      }
+    ]
+  },
+   {
+    "repo": "site100ru/kuhni-na-griboedova",
+    "parent_title": "kuhni-na-griboedova.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": []
+  },
+   {
+    "repo": "site100ru/market-plit",
+    "parent_title": "market-plit.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": []
+  },
+   {
+    "repo": "site100ru/astrakhan-bases",
+    "parent_title": "астраханские-базы.рф",
+    "parent_body": "- [ ] Сделать бэкап.",
     "parent_assignee": "vasilyev-r",
     "parent_role": "Project Manager",
     "sub_tasks": [
