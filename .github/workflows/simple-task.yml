@@ -26,7 +26,7 @@ jobs:
             - [ ] Еженедельный мониторинг рекламных кампаний.
             - [ ] Продлить даты акций в Яндекс.Директ.
             - [ ] Добавить товары/портфолио на сайт." \
-            --label "auto-task"
+            --label "auto-task" \
             --assignee "vasilyev-r")
           
           echo "Создана основная задача (1001): $PARENT_URL_1"
@@ -41,7 +41,7 @@ jobs:
 
             - [ ] Актуализировать информацию в Яндекс.Бизнес" \
             --label "auto-task" \
-            --assignee "SlavaWebDeveloper"
+            --assignee "SlavaWebDeveloper" \
             --parent "$PARENT_NUMBER_1")
           
           echo "Создана подзадача (1001): $SUB_URL_1"
