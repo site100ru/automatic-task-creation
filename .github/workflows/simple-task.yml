@@ -17,8 +17,9 @@ jobs:
             --repo "site100ru/mozaika-1001i1kuhnya" \
             --title "1001i1kuhnya.ru" \
             --body "
-              - [ ] Чекбокс 1
-              - [ ] Чекбокс 2" \
+            
+            - [ ] Чекбокс 1
+            - [ ] Чекбокс 2" \
             --label "auto-task")
           
           echo "Создана задача: $ISSUE_URL"
