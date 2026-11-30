@@ -1,4 +1,4 @@
-name: JSON Task Creator (Test)
+name: JSON Task Creator
 
 on:
   workflow_dispatch: # Кнопка для ручного запуска
