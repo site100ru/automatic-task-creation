@@ -13,5 +13,13 @@
         "role": "Developer"
       }
     ]
+  },
+  {
+    "repo": "site100ru/mozaika62",
+    "parent_title": "мозаика62.рф",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Добавить товары/портфолио на сайт.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": []
   }
 ]
