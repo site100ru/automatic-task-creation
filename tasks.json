@@ -28,5 +28,20 @@
         "role": "Developer"
       }
     ]
+  },
+   {
+    "repo": "site100ru/magazin-ladya",
+    "parent_title": "магазин-ладья.рф",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Добавить товары/портфолио на сайт.\n- [ ] Сделать бэкап.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": [
+      {
+        "title": "Актуализировать информацию в Яндекс.Бизнес",
+        "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      }
+    ]
   }
 ]
