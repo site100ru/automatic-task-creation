@@ -1,41 +1,56 @@
-name: Automatic Task Creator
+name: Automatic Task Creator with Sub-issue
 
 on:
   workflow_dispatch: # Оставлена только кнопка для принудительного запуска
 
 jobs:
-  create_issue:
+  create_issue_and_subissue:
     runs-on: ubuntu-latest
     permissions:
       issues: write
       repository-projects: write 
     steps:
-      - name: Create issue in specific repo and set deadline
+      - name: Create parent issue, sub-issue, and set deadlines
         run: |
-          # 1. Создаём задачу в конкретном репозитории
-          ISSUE_URL=$(gh issue create \
-            --repo "site100ru/mozaika-1001i1kuhnya" \
-            --title "1001i1kuhnya.ru" \
-            --body "
-            
-            - [ ] Чекбокс 1
-            - [ ] Чекбокс 2" \
+          REPO="site100ru/mozaika-1001i1kuhnya"
+
+          # 1. Создаём ОСНОВНУЮ задачу (родителя)
+          PARENT_URL=$(gh issue create \
+            --repo "$REPO" \
+            --title "1001i1kuhnya.ru (Основная)" \
+            --body "Это основная задача. Внутри неё будет создана подзадача." \
             --label "auto-task")
           
-          echo "Создана задача: $ISSUE_URL"
-
-          # 2. Добавляем задачу в проект 46 (All projects)
-          gh project item-add 46 --owner "site100ru" --url "$ISSUE_URL"
+          echo "Создана основная задача: $PARENT_URL"
           
-          # 3. Вычисляем дедлайн (1-е число следующего месяца)
+          # Извлекаем номер родительской задачи из её URL (например, .../issues/15 -> 15)
+          PARENT_NUMBER=$(echo "$PARENT_URL" | grep -o '[0-9]*$')
+          echo "Номер родительской задачи: $PARENT_NUMBER"
+
+          # 2. Создаём ПОДЗАДАЧУ, привязывая её к родителю
+          SUB_URL=$(gh issue create \
+            --repo "$REPO" \
+            --title "1001i1kuhnya.ru (Подзадача)" \
+            --body "Задача создана автоматически.
+
+### Чек-лист:
+- [ ] Чекбокс 1
+- [ ] Чекбокс 2" \
+            --label "auto-task" \
+            --parent "$PARENT_NUMBER")
+          
+          echo "Создана подзадача: $SUB_URL"
+
+          # 3. Добавляем ОБЕ задачи в проект 46
+          gh project item-add 46 --owner "site100ru" --url "$PARENT_URL"
+          gh project item-add 46 --owner "site100ru" --url "$SUB_URL"
+          
+          # 4. Вычисляем дедлайн (1-е число следующего месяца)
           DEADLINE=$(date -d "+1 month" +%Y-%m-01)
           echo "Устанавливаем дедлайн: $DEADLINE"
           
-          # 4. Ставим дату в поле Deadline
-          gh project item-edit 46 \
-            --owner "site100ru" \
-            --url "$ISSUE_URL" \
-            --field "Deadline" \
-            --date "$DEADLINE"
+          # 5. Ставим дату в поле Deadline для ОБЕИХ задач
+          gh project item-edit 46 --owner "site100ru" --url "$PARENT_URL" --field "Deadline" --date "$DEADLINE"
+          gh project item-edit 46 --owner "site100ru" --url "$SUB_URL" --field "Deadline" --date "$DEADLINE"
         env:
           GH_TOKEN: ${{ secrets.MY_PAT }}
