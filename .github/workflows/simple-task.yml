@@ -16,7 +16,9 @@ jobs:
           ISSUE_URL=$(gh issue create \
             --repo "site100ru/mozaika-1001i1kuhnya" \
             --title "1001i1kuhnya.ru" \
-            --body "Задача создана автоматически." \
+            --body "
+              - [ ] Чекбокс 1
+              - [ ] Чекбокс 2" \
             --label "auto-task")
           
           echo "Создана задача: $ISSUE_URL"
