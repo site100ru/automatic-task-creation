@@ -1,0 +1,81 @@
+name: JSON Task Creator (Test)
+
+on:
+  workflow_dispatch: # Кнопка для ручного запуска
+
+jobs:
+  create_issues_from_json:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      repository-projects: write 
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4 # Нужно, чтобы скрипт увидел файл tasks.json
+
+      - name: Create issues
+        run: |
+          DEADLINE=$(date -d "+1 month" +%Y-%m-01)
+          echo "Устанавливаем дедлайн: $DEADLINE"
+          
+          # Читаем файл tasks.json и проходимся по каждому элементу массива
+          jq -c '.[]' tasks.json | while IFS= read -r task; do
+            
+            # Извлекаем данные основной задачи
+            REPO=$(echo "$task" | jq -r '.repo')
+            PARENT_TITLE=$(echo "$task" | jq -r '.parent_title')
+            PARENT_BODY=$(echo "$task" | jq -r '.parent_body')
+            PARENT_ASSIGNEE=$(echo "$task" | jq -r '.parent_assignee')
+            PARENT_ROLE=$(echo "$task" | jq -r '.parent_role')
+            
+            echo "=== Обработка репозитория: $REPO ==="
+            
+            # 1. Создаем основную задачу
+            PARENT_URL=$(gh issue create \
+              --repo "$REPO" \
+              --title "$PARENT_TITLE" \
+              --body "$PARENT_BODY" \
+              --label "auto-task" \
+              --assignee "$PARENT_ASSIGNEE")
+            
+            echo "Создана основная задача: $PARENT_URL"
+            PARENT_NUMBER=$(echo "$PARENT_URL" | grep -o '[0-9]*$')
+            
+            # 2. Добавляем в проект, ставим дедлайн и роль
+            gh project item-add 46 --owner "site100ru" --url "$PARENT_URL"
+            gh project item-edit 46 --owner "site100ru" --url "$PARENT_URL" --field "Deadline" --date "$DEADLINE"
+            gh project item-edit 46 --owner "site100ru" --url "$PARENT_URL" --field "Assignees Role" --value "$PARENT_ROLE"
+            
+            # 3. Проверяем, есть ли подзадачи
+            SUB_COUNT=$(echo "$task" | jq '.sub_tasks | length')
+            
+            if [ "$SUB_COUNT" -gt 0 ]; then
+              # Проходимся по каждой подзадаче в массиве
+              echo "$task" | jq -c '.sub_tasks[]' | while IFS= read -r sub; do
+                SUB_TITLE=$(echo "$sub" | jq -r '.title')
+                SUB_BODY=$(echo "$sub" | jq -r '.body')
+                SUB_ASSIGNEE=$(echo "$sub" | jq -r '.assignee')
+                SUB_ROLE=$(echo "$sub" | jq -r '.role')
+                
+                # Создаем подзадачу
+                SUB_URL=$(gh issue create \
+                  --repo "$REPO" \
+                  --title "$SUB_TITLE" \
+                  --body "$SUB_BODY" \
+                  --label "auto-task" \
+                  --assignee "$SUB_ASSIGNEE" \
+                  --parent "$PARENT_NUMBER")
+                
+                echo "  Создана подзадача: $SUB_URL"
+                
+                # Добавляем подзадачу в проект и ставим дедлайн/роль
+                gh project item-add 46 --owner "site100ru" --url "$SUB_URL"
+                gh project item-edit 46 --owner "site100ru" --url "$SUB_URL" --field "Deadline" --date "$DEADLINE"
+                gh project item-edit 46 --owner "site100ru" --url "$SUB_URL" --field "Assignees Role" --value "$SUB_ROLE"
+              done
+            else
+              echo "  Подзадач нет."
+            fi
+          done
+        env:
+          GH_TOKEN: ${{ secrets.MY_PAT }}
