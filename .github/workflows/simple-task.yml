@@ -98,5 +98,11 @@ jobs:
           gh project item-edit 46 --owner "site100ru" --url "$SUB_URL_1" --field "Deadline" --date "$DEADLINE"
           gh project item-edit 46 --owner "site100ru" --url "$PARENT_URL_2" --field "Deadline" --date "$DEADLINE"
           gh project item-edit 46 --owner "site100ru" --url "$SUB_URL_2" --field "Deadline" --date "$DEADLINE"
+
+          # 6. Ставим Assignees Role (Single select) для ВСЕХ задач
+          gh project item-edit 46 --owner "site100ru" --url "$PARENT_URL_1" --field "Assignees Role" --value "Project Manager"
+          gh project item-edit 46 --owner "site100ru" --url "$SUB_URL_1" --field "Assignees Role" --value "Developer"
+          gh project item-edit 46 --owner "site100ru" --url "$PARENT_URL_2" --field "Assignees Role" --value "Project Manager"
+          gh project item-edit 46 --owner "site100ru" --url "$SUB_URL_2" --field "Assignees Role" --value "Developer"
         env:
           GH_TOKEN: ${{ secrets.MY_PAT }}
