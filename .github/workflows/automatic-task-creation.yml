@@ -12,10 +12,10 @@ jobs:
     steps:
       - name: Create parent issues, sub-issues, and set deadlines
         run: |
-          # Репозиторий: site100ru/mozaika-1001i1kuhnya
+          # Репозиторий: 1
           REPO_1="site100ru/mozaika-1001i1kuhnya"
 
-          # 1. Создаём ОСНОВНУЮ задачу (родителя)
+          # 1.1. Создаём задачу
           PARENT_URL_1=$(gh issue create \
             --repo "$REPO_1" \
             --title "1001i1kuhnya.ru" \
@@ -34,7 +34,7 @@ jobs:
           # Добавляем задачу в проект 46
           gh project item-add 46 --owner "site100ru" --url "$PARENT_URL_1"
           
-          # 2. Создаём ПОДЗАДАЧУ
+          # 1.2. Создаём подзадачу
           SUB_URL_1=$(gh issue create \
             --repo "$REPO_1" \
             --title "Актуализировать информацию в Яндекс.Бизнес" \
@@ -46,6 +46,9 @@ jobs:
             --parent "$PARENT_NUMBER_1")
           
           echo "Создана подзадача (1001): $SUB_URL_1"
+
+          # Добавляем задачу в проект 46
+          gh project item-add 46 --owner "site100ru" --url "$SUB_URL_1"
 
           
           # ==========================================
@@ -88,8 +91,6 @@ jobs:
           # ==========================================
           
           # 3. Добавляем ВСЕ задачи в проект 46
-          
-          gh project item-add 46 --owner "site100ru" --url "$SUB_URL_1"
           gh project item-add 46 --owner "site100ru" --url "$PARENT_URL_2"
           gh project item-add 46 --owner "site100ru" --url "$SUB_URL_2"
           
