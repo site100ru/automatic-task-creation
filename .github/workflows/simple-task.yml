@@ -15,7 +15,7 @@ jobs:
           # 1. Создаём задачу в конкретном репозитории
           ISSUE_URL=$(gh issue create \
             --repo "site100ru/mozaika-1001i1kuhnya" \
-            --title "Ежемесячная задача (для кухни)" \
+            --title "1001i1kuhnya.ru" \
             --body "Задача создана автоматически." \
             --label "auto-task")
           
