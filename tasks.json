@@ -1,8 +1,8 @@
 [
   {
     "repo": "site100ru/mozaika-1001i1kuhnya",
-    "parent_title": "1001i1kuhnya.ru (тест JSON)",
-    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Добавить товары/портфолио на сайт.",
+    "parent_title": "1001i1kuhnya.ru",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\nОписание задачи.\n- [ ] Продлить даты акций в Яндекс.Директ. - [ ] Добавить товары/портфолио на сайт.",
     "parent_assignee": "vasilyev-r",
     "parent_role": "Project Manager",
     "sub_tasks": [
@@ -13,13 +13,5 @@
         "role": "Developer"
       }
     ]
-  },
-  {
-    "repo": "site100ru/mozaika62",
-    "parent_title": "мозаика62.рф",
-    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.\n- [ ] Добавить товары/портфолио на сайт.",
-    "parent_assignee": "vasilyev-r",
-    "parent_role": "Project Manager",
-    "sub_tasks": []
   }
 ]
