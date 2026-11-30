@@ -1,4 +1,4 @@
-name: Automatic Task Creator with Sub-issue
+name: Automatic Task Creator
 
 on:
   workflow_dispatch: # Оставлена только кнопка для принудительного запуска
@@ -17,8 +17,10 @@ jobs:
           # 1. Создаём ОСНОВНУЮ задачу (родителя)
           PARENT_URL=$(gh issue create \
             --repo "$REPO" \
-            --title "1001i1kuhnya.ru (Основная)" \
-            --body "Это основная задача. Внутри неё будет создана подзадача." \
+            --title "1001i1kuhnya.ru" \
+            --body "
+            
+            - [ ] Еженедельный мониторинг рекламных кампаний." \
             --label "auto-task")
           
           echo "Создана основная задача: $PARENT_URL"
@@ -30,12 +32,10 @@ jobs:
           # 2. Создаём ПОДЗАДАЧУ, привязывая её к родителю
           SUB_URL=$(gh issue create \
             --repo "$REPO" \
-            --title "1001i1kuhnya.ru (Подзадача)" \
-            --body "Задача создана автоматически.
+            --title "Актуализировать информацию в Яндекс.Бизнес" \
+            --body "
 
-            ### Чек-лист:
-            - [ ] Чекбокс 1
-            - [ ] Чекбокс 2" \
+            - [ ] Актуализировать информацию в Яндекс.Бизнес" \
             --label "auto-task" \
             --parent "$PARENT_NUMBER")
           
