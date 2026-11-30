@@ -1,9 +1,7 @@
-name: Monthly Task Creator with Deadline
+name: Automatic Task Creator
 
 on:
-  schedule:
-    - cron: '0 * * * *'
-  workflow_dispatch: # Кнопка для ручного запуска
+  workflow_dispatch: # Оставлена только кнопка для принудительного запуска
 
 jobs:
   create_issue:
@@ -12,12 +10,13 @@ jobs:
       issues: write
       repository-projects: write 
     steps:
-      - name: Create issue and set deadline for next month
+      - name: Create issue in specific repo and set deadline
         run: |
-          # 1. Создаём задачу
+          # 1. Создаём задачу в конкретном репозитории
           ISSUE_URL=$(gh issue create \
-            --title "Ежемесячная задача (создана 25-го)" \
-            --body "Задача создана автоматически. Дедлайн — 1-е число следующего месяца." \
+            --repo "site100ru/mozaika-1001i1kuhnya" \
+            --title "Ежемесячная задача (для кухни)" \
+            --body "Задача создана автоматически." \
             --label "auto-task")
           
           echo "Создана задача: $ISSUE_URL"
@@ -37,4 +36,3 @@ jobs:
             --date "$DEADLINE"
         env:
           GH_TOKEN: ${{ secrets.MY_PAT }}
-          GH_REPO: ${{ github.repository }}
