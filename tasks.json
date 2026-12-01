@@ -168,6 +168,27 @@
     "sub_tasks": []
   },
   {
+    "repo": "site100ru/mebelpateo",
+    "parent_title": "mebelpateo.ru",
+    "parent_body": "- [ ] Добавить историю в Яндекс.Бизнес.",
+    "parent_assignee": "vasilyev-r",
+    "parent_role": "Project Manager",
+    "sub_tasks": [
+      {
+        "title": "Актуализировать информацию в Яндекс.Бизнес",
+        "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      },
+      {
+        "title": "Продлить акции в Яндекс.Бизнес",
+        "body": "- [ ] Продлить акции в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
+      }
+    ]
+  },
+  {
     "repo": "site100ru/market-plit",
     "parent_title": "market-plit.ru",
     "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.",
