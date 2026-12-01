@@ -102,6 +102,12 @@
         "body": "- [ ] Актуализировать информацию в Яндекс.Бизнес",
         "assignee": "SlavaWebDeveloper",
         "role": "Developer"
+      },
+      {
+        "title": "Продлить акции в Яндекс.Бизнес",
+        "body": "- [ ] Продлить акции в Яндекс.Бизнес",
+        "assignee": "SlavaWebDeveloper",
+        "role": "Developer"
       }
     ]
   },
