@@ -185,7 +185,7 @@
   {
     "repo": "site100ru/market-plit",
     "parent_title": "market-plit.ru",
-    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Продлить даты акций в Яндекс.Директ.",
+    "parent_body": "- [ ] Еженедельный мониторинг рекламных кампаний.\n- [ ] Сделать отчет.",
     "parent_assignee": "vasilyev-r",
     "parent_role": "Project Manager",
     "sub_tasks": []
